@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Dushyant</title>
+
+<style>
+body{
+background:#0b0b0b;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+
+.wall{
+margin-top:120px;
+font-size:40px;
+letter-spacing:15px;
+}
+
+span{
+opacity:0.2;
+transition:0.3s;
+}
+
+.light{
+color:#ff4040;
+opacity:1;
+text-shadow:0 0 20px red,0 0 40px red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday</h1>
+
+<div class="wall" id="text">
+HAPPY BIRTHDAY DUSHYANT
+</div>
+
+<audio id="sound" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg"></audio>
+
+<script>
+
+let text=document.getElementById("text").innerText;
+let container=document.getElementById("text");
+container.innerHTML="";
+
+for(let i=0;i<text.length;i++){
+let span=document.createElement("span");
+span.innerText=text[i];
+container.appendChild(span);
+}
+
+let letters=document.querySelectorAll("span");
+let sound=document.getElementById("sound");
+
+let i=0;
+
+function light(){
+if(i<letters.length){
+letters[i].classList.add("light");
+sound.currentTime=0;
+sound.play();
+i++;
+setTimeout(light,500);
+}
+}
+
+setTimeout(light,1000);
+
+</script>
+
+</body>
+</html>
